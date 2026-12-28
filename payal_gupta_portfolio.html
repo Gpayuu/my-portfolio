@@ -1,0 +1,3484 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payal Gupta — MCA '28 & MERN Developer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================================
+       Theme CSS Variables (Coral, Emerald, Sky)
+       ========================================= */
+      :root {
+        --bg-main: #0c0c0f;
+        --bg-card: #14141a;
+        --bg-elevated: #1c1c24;
+        --text-main: #f4f4f6;
+        --text-muted: #9ca3af;
+        --accent: #f97316; /* Coral/Orange default */
+        --accent-soft: rgba(249, 115, 22, 0.16);
+        --accent-glow: rgba(249, 115, 22, 0.35);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+      }
+
+      [data-theme="emerald"] {
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.16);
+        --accent-glow: rgba(16, 185, 129, 0.35);
+      }
+
+      [data-theme="sky"] {
+        --accent: #0ea5e9;
+        --accent-soft: rgba(14, 165, 233, 0.16);
+        --accent-glow: rgba(14, 165, 233, 0.35);
+      }
+
+      [data-theme="violet"] {
+        --accent: #8b5cf6;
+        --accent-soft: rgba(139, 92, 246, 0.16);
+        --accent-glow: rgba(139, 92, 246, 0.35);
+      }
+
+      [data-theme="amber"] {
+        --accent: #f59e0b;
+        --accent-soft: rgba(245, 158, 11, 0.16);
+        --accent-glow: rgba(245, 158, 11, 0.35);
+      }
+
+      [data-theme="rose"] {
+        --accent: #f43f5e;
+        --accent-soft: rgba(244, 63, 94, 0.16);
+        --accent-glow: rgba(244, 63, 94, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      .font-display {
+        font-family: "Space Grotesk", "Inter", sans-serif;
+      }
+
+      /* Utility classes bound to CSS vars */
+      .bg-surface {
+        background-color: var(--bg-card);
+      }
+      .bg-elevated {
+        background-color: var(--bg-elevated);
+      }
+      .text-accent {
+        color: var(--accent);
+      }
+      .bg-accent {
+        background-color: var(--accent);
+      }
+      .bg-accent-soft {
+        background-color: var(--accent-soft);
+      }
+      .border-accent {
+        border-color: var(--accent);
+      }
+      .border-subtle {
+        border-color: var(--border-subtle);
+      }
+
+      /* Radial glow for loader & accents */
+      .loader-glow {
+        background: radial-gradient(
+          circle at center,
+          var(--accent-glow) 0%,
+          rgba(12, 12, 15, 0) 65%
+        );
+      }
+
+      /* Stepped card hover transition */
+      .step-card {
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .step-card:hover {
+        transform: translateX(10px);
+        background-color: var(--accent);
+        color: #0c0c0f;
+        box-shadow: 0 12px 30px -10px var(--accent-glow);
+      }
+      .step-card:hover .step-sub {
+        color: rgba(12, 12, 15, 0.78);
+      }
+
+      /* Mini avatar smooth jump/slide */
+      #intro-avatar {
+        transition:
+          top 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+          left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      #hero-avatar-wrapper {
+        transition:
+          left 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+          transform 0.3s ease;
+      }
+
+      /* Spinning curved SVG text */
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .spin-slow {
+        transform-origin: center;
+        animation: spinSlow 14s linear infinite;
+      }
+
+      /* Subtle float animation for avatars */
+      @keyframes floatBob {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      .float-bob {
+        animation: floatBob 2.6s ease-in-out infinite;
+      }
+
+      /* Celebrate bounce on loader */
+      @keyframes celebrateBounce {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.04);
+        }
+      }
+      .celebrate-bounce {
+        animation: celebrateBounce 1s ease-in-out infinite;
+      }
+
+      /* Screen fade transitions */
+      .screen {
+        transition:
+          opacity 0.45s ease,
+          visibility 0.45s ease;
+      }
+      .screen-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Accordion smooth height */
+      .accordion-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .accordion-item.open .accordion-content {
+        grid-template-rows: 1fr;
+      }
+      .accordion-inner {
+        overflow: hidden;
+      }
+      .accordion-item.open .accordion-chevron {
+        transform: rotate(180deg);
+      }
+      .accordion-chevron {
+        transition: transform 0.3s ease;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Hero big letters */
+      .hero-letter {
+        transition:
+          color 0.25s ease,
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+        user-select: none;
+      }
+      .hero-letter.active,
+      .hero-letter:hover {
+        color: var(--accent);
+        transform: translateY(-6px);
+      }
+
+      /* Custom subtle scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0c0c0f;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #272732;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      /* Toast notification */
+      #toast {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      /* Top scroll progress bar */
+      #top-scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent-glow);
+        z-index: 60;
+        transition: width 0.08s linear;
+      }
+
+      /* Floating companion doll jump + spin on click */
+      @keyframes dollJumpSpin {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(1);
+        }
+        35% {
+          transform: translateY(-22px) rotate(-10deg) scale(1.1);
+        }
+        65% {
+          transform: translateY(-10px) rotate(360deg) scale(1.06);
+        }
+        100% {
+          transform: translateY(0) rotate(360deg) scale(1);
+        }
+      }
+      .doll-jump-spin {
+        animation: dollJumpSpin 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      /* Speech bubble pop transition */
+      #companion-bubble {
+        transition:
+          opacity 0.28s ease,
+          transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #companion-bubble.bubble-pop {
+        transform: scale(1.06) translateY(-2px);
+      }
+
+      /* Subtle 3D tilt hover on project cards */
+      .accordion-item {
+        transition:
+          transform 0.28s ease,
+          border-color 0.25s ease,
+          box-shadow 0.28s ease;
+      }
+      .accordion-item:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        box-shadow: 0 14px 34px -16px var(--accent-glow);
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-orange-500 selection:text-black">
+    <!-- Top Fixed Scroll Progress Bar -->
+    <div id="top-scroll-progress"></div>
+
+    <!-- =========================================================
+       REUSABLE MINI-CHARACTER SVG DEFINITIONS (Zero external URLs)
+       Cute developer girl avatar in hoodie with casual look
+       ========================================================= -->
+    <svg class="hidden" aria-hidden="true">
+      <!-- Pose 1: Standing / Waving -->
+      <symbol id="avatar-stand" viewBox="0 0 120 145">
+        <!-- Back Hair -->
+        <path
+          d="M26 52 C22 25, 42 12, 60 12 C78 12, 98 25, 94 52 C96 72, 90 88, 84 92 L36 92 C30 88, 24 72, 26 52 Z"
+          fill="#231f20"
+        />
+        <!-- Hoodie Body -->
+        <path
+          d="M35 86 C35 79, 44 75, 60 75 C76 75, 85 79, 85 86 L90 116 C90 121, 86 124, 80 124 L40 124 C34 124, 30 121, 30 116 Z"
+          fill="var(--accent)"
+        />
+        <!-- Hoodie Pocket -->
+        <path d="M44 106 L76 106 L79 118 L41 118 Z" fill="rgba(0,0,0,0.18)" />
+        <!-- Hoodie Strings -->
+        <line
+          x1="53"
+          y1="80"
+          x2="53"
+          y2="96"
+          stroke="#fff"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <line
+          x1="67"
+          y1="80"
+          x2="67"
+          y2="96"
+          stroke="#fff"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <!-- Arms -->
+        <path
+          d="M35 85 L21 104"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <circle cx="19" cy="107" r="6" fill="#fbd3b6" />
+        <path
+          d="M85 85 L99 98"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <circle cx="101" cy="100" r="6" fill="#fbd3b6" />
+        <!-- Legs & Shoes -->
+        <rect x="44" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="64" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="41" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <rect x="62" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <!-- Face -->
+        <circle cx="60" cy="52" r="24" fill="#fbd3b6" />
+        <!-- Front Bangs -->
+        <path
+          d="M36 46 C40 28, 56 26, 70 30 C78 32, 83 39, 84 47 C78 38, 69 37, 60 39 C51 41, 43 38, 36 46 Z"
+          fill="#231f20"
+        />
+        <!-- Cute Eyes -->
+        <circle cx="51" cy="54" r="3.4" fill="#1f2937" />
+        <circle cx="69" cy="54" r="3.4" fill="#1f2937" />
+        <circle cx="52" cy="52.7" r="1.1" fill="#fff" />
+        <circle cx="70" cy="52.7" r="1.1" fill="#fff" />
+        <!-- Blush -->
+        <ellipse
+          cx="44"
+          cy="60"
+          rx="4"
+          ry="2.2"
+          fill="#f43f5e"
+          opacity="0.28"
+        />
+        <ellipse
+          cx="76"
+          cy="60"
+          rx="4"
+          ry="2.2"
+          fill="#f43f5e"
+          opacity="0.28"
+        />
+        <!-- Smile -->
+        <path
+          d="M54 63 Q60 68 66 63"
+          stroke="#7c2d12"
+          stroke-width="2.2"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <!-- Glasses -->
+        <circle
+          cx="51"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <circle
+          cx="69"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <line
+          x1="58"
+          y1="54"
+          x2="62"
+          y2="54"
+          stroke="#374151"
+          stroke-width="1.8"
+        />
+      </symbol>
+
+      <!-- Pose 3: Timeline (Glasses + Book) -->
+      <symbol id="avatar-timeline" viewBox="0 0 120 145">
+        <path
+          d="M26 52 C22 25, 42 12, 60 12 C78 12, 98 25, 94 52 C96 72, 90 88, 84 92 L36 92 C30 88, 24 72, 26 52 Z"
+          fill="#231f20"
+        />
+        <path
+          d="M35 86 C35 79, 44 75, 60 75 C76 75, 85 79, 85 86 L90 116 C90 121, 86 124, 80 124 L40 124 C34 124, 30 121, 30 116 Z"
+          fill="var(--accent)"
+        />
+        <!-- Arms holding notebook -->
+        <path
+          d="M35 88 L42 104"
+          stroke="var(--accent)"
+          stroke-width="10"
+          stroke-linecap="round"
+        />
+        <path
+          d="M85 88 L78 104"
+          stroke="var(--accent)"
+          stroke-width="10"
+          stroke-linecap="round"
+        />
+        <!-- Open Book -->
+        <rect
+          x="38"
+          y="96"
+          width="22"
+          height="20"
+          rx="2"
+          fill="#f8fafc"
+          stroke="#334155"
+          stroke-width="1.5"
+        />
+        <rect
+          x="60"
+          y="96"
+          width="22"
+          height="20"
+          rx="2"
+          fill="#e2e8f0"
+          stroke="#334155"
+          stroke-width="1.5"
+        />
+        <line
+          x1="43"
+          y1="102"
+          x2="55"
+          y2="102"
+          stroke="#64748b"
+          stroke-width="1.5"
+        />
+        <line
+          x1="43"
+          y1="107"
+          x2="55"
+          y2="107"
+          stroke="#64748b"
+          stroke-width="1.5"
+        />
+        <line
+          x1="65"
+          y1="102"
+          x2="77"
+          y2="102"
+          stroke="#64748b"
+          stroke-width="1.5"
+        />
+        <line
+          x1="65"
+          y1="107"
+          x2="77"
+          y2="107"
+          stroke="#64748b"
+          stroke-width="1.5"
+        />
+        <rect x="44" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="64" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="41" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <rect x="62" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <circle cx="60" cy="52" r="24" fill="#fbd3b6" />
+        <path
+          d="M36 46 C40 28, 56 26, 70 30 C78 32, 83 39, 84 47 C78 38, 69 37, 60 39 C51 41, 43 38, 36 46 Z"
+          fill="#231f20"
+        />
+        <circle cx="51" cy="54" r="3" fill="#1f2937" />
+        <circle cx="69" cy="54" r="3" fill="#1f2937" />
+        <path
+          d="M55 64 Q60 65 65 63"
+          stroke="#7c2d12"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="51"
+          cy="54"
+          r="7.5"
+          stroke="#0f172a"
+          stroke-width="2.2"
+          fill="rgba(255,255,255,0.12)"
+        />
+        <circle
+          cx="69"
+          cy="54"
+          r="7.5"
+          stroke="#0f172a"
+          stroke-width="2.2"
+          fill="rgba(255,255,255,0.12)"
+        />
+        <line
+          x1="58.5"
+          y1="54"
+          x2="61.5"
+          y2="54"
+          stroke="#0f172a"
+          stroke-width="2.2"
+        />
+      </symbol>
+
+      <!-- Pose 4: Projects (Typing on Laptop + </>) -->
+      <symbol id="avatar-projects" viewBox="0 0 120 145">
+        <path
+          d="M26 52 C22 25, 42 12, 60 12 C78 12, 98 25, 94 52 C96 72, 90 88, 84 92 L36 92 C30 88, 24 72, 26 52 Z"
+          fill="#231f20"
+        />
+        <path
+          d="M35 86 C35 79, 44 75, 60 75 C76 75, 85 79, 85 86 L90 116 C90 121, 86 124, 80 124 L40 124 C34 124, 30 121, 30 116 Z"
+          fill="var(--accent)"
+        />
+        <!-- Floating code badge -->
+        <rect
+          x="82"
+          y="10"
+          width="32"
+          height="18"
+          rx="6"
+          fill="#0f172a"
+          stroke="var(--accent)"
+          stroke-width="1.8"
+        />
+        <text
+          x="98"
+          y="22"
+          text-anchor="middle"
+          fill="var(--accent)"
+          font-size="10"
+          font-weight="700"
+          font-family="monospace"
+        >
+          &lt;/&gt;
+        </text>
+        <!-- Mini Laptop -->
+        <rect
+          x="33"
+          y="96"
+          width="54"
+          height="24"
+          rx="4"
+          fill="#1e293b"
+          stroke="#94a3b8"
+          stroke-width="1.5"
+        />
+        <circle cx="60" cy="108" r="3" fill="var(--accent)" />
+        <rect x="27" y="118" width="66" height="5" rx="2.5" fill="#475569" />
+        <rect x="44" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="64" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="41" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <rect x="62" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <circle cx="60" cy="52" r="24" fill="#fbd3b6" />
+        <path
+          d="M36 46 C40 28, 56 26, 70 30 C78 32, 83 39, 84 47 C78 38, 69 37, 60 39 C51 41, 43 38, 36 46 Z"
+          fill="#231f20"
+        />
+        <!-- Wink + focused eyes -->
+        <circle cx="51" cy="54" r="3.4" fill="#1f2937" />
+        <path
+          d="M65 54 Q69 50 73 54"
+          stroke="#1f2937"
+          stroke-width="2.4"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <path
+          d="M53 63 Q60 69 67 63"
+          stroke="#7c2d12"
+          stroke-width="2.2"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="51"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <circle
+          cx="69"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <line
+          x1="58"
+          y1="54"
+          x2="62"
+          y2="54"
+          stroke="#374151"
+          stroke-width="1.8"
+        />
+      </symbol>
+
+      <!-- Pose 5: Skills (Magnifying Glass) -->
+      <symbol id="avatar-skills" viewBox="0 0 120 145">
+        <path
+          d="M26 52 C22 25, 42 12, 60 12 C78 12, 98 25, 94 52 C96 72, 90 88, 84 92 L36 92 C30 88, 24 72, 26 52 Z"
+          fill="#231f20"
+        />
+        <path
+          d="M35 86 C35 79, 44 75, 60 75 C76 75, 85 79, 85 86 L90 116 C90 121, 86 124, 80 124 L40 124 C34 124, 30 121, 30 116 Z"
+          fill="var(--accent)"
+        />
+        <path
+          d="M35 85 L21 104"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <circle cx="19" cy="107" r="6" fill="#fbd3b6" />
+        <path
+          d="M85 85 L97 72"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <!-- Magnifying Glass -->
+        <line
+          x1="97"
+          y1="72"
+          x2="105"
+          y2="58"
+          stroke="#475569"
+          stroke-width="4.5"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="107"
+          cy="48"
+          r="10"
+          fill="rgba(56,189,248,0.22)"
+          stroke="var(--accent)"
+          stroke-width="3"
+        />
+        <rect x="44" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="64" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="41" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <rect x="62" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <circle cx="60" cy="52" r="24" fill="#fbd3b6" />
+        <path
+          d="M36 46 C40 28, 56 26, 70 30 C78 32, 83 39, 84 47 C78 38, 69 37, 60 39 C51 41, 43 38, 36 46 Z"
+          fill="#231f20"
+        />
+        <circle cx="51" cy="54" r="3.4" fill="#1f2937" />
+        <circle cx="69" cy="54" r="3.4" fill="#1f2937" />
+        <circle cx="60" cy="64" r="3" fill="#7c2d12" />
+        <circle
+          cx="51"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <circle
+          cx="69"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <line
+          x1="58"
+          y1="54"
+          x2="62"
+          y2="54"
+          stroke="#374151"
+          stroke-width="1.8"
+        />
+      </symbol>
+
+      <!-- Pose 6: Achievements (Golden Trophy + Arms Up) -->
+      <symbol id="avatar-achievements" viewBox="0 0 120 145">
+        <path
+          d="M26 52 C22 25, 42 12, 60 12 C78 12, 98 25, 94 52 C96 72, 90 88, 84 92 L36 92 C30 88, 24 72, 26 52 Z"
+          fill="#231f20"
+        />
+        <path
+          d="M36 86 L16 62"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <circle cx="14" cy="59" r="6.2" fill="#fbd3b6" />
+        <path
+          d="M84 86 L104 62"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <!-- Mini Trophy -->
+        <path
+          d="M98 40 L114 40 L111 54 C110 58, 102 58, 101 54 Z"
+          fill="#facc15"
+          stroke="#ca8a04"
+          stroke-width="1.5"
+        />
+        <rect x="104" y="57" width="4" height="6" fill="#ca8a04" />
+        <rect x="100" y="62" width="12" height="4" rx="1.5" fill="#92400e" />
+        <path
+          d="M35 86 C35 79, 44 75, 60 75 C76 75, 85 79, 85 86 L89 116 C89 121, 85 124, 79 124 L41 124 C35 124, 31 121, 31 116 Z"
+          fill="var(--accent)"
+        />
+        <rect x="44" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="64" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="41" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <rect x="62" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <circle cx="60" cy="52" r="24" fill="#fbd3b6" />
+        <path
+          d="M36 46 C40 28, 56 26, 70 30 C78 32, 83 39, 84 47 C78 38, 69 37, 60 39 C51 41, 43 38, 36 46 Z"
+          fill="#231f20"
+        />
+        <!-- Star Eyes -->
+        <text x="51" y="58" text-anchor="middle" fill="#eab308" font-size="11">
+          ★
+        </text>
+        <text x="69" y="58" text-anchor="middle" fill="#eab308" font-size="11">
+          ★
+        </text>
+        <path d="M51 62 Q60 72 69 62 Z" fill="#be123c" />
+      </symbol>
+
+      <!-- Pose 7: Contact (Mini Envelope) -->
+      <symbol id="avatar-contact" viewBox="0 0 120 145">
+        <path
+          d="M26 52 C22 25, 42 12, 60 12 C78 12, 98 25, 94 52 C96 72, 90 88, 84 92 L36 92 C30 88, 24 72, 26 52 Z"
+          fill="#231f20"
+        />
+        <path
+          d="M35 86 C35 79, 44 75, 60 75 C76 75, 85 79, 85 86 L90 116 C90 121, 86 124, 80 124 L40 124 C34 124, 30 121, 30 116 Z"
+          fill="var(--accent)"
+        />
+        <path
+          d="M35 85 L21 72"
+          stroke="var(--accent)"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
+        <circle cx="19" cy="69" r="6" fill="#fbd3b6" />
+        <!-- Mini Envelope -->
+        <rect
+          x="74"
+          y="88"
+          width="32"
+          height="22"
+          rx="3"
+          fill="#f8fafc"
+          stroke="var(--accent)"
+          stroke-width="2"
+        />
+        <path
+          d="M74 90 L90 101 L106 90"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <rect x="44" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="64" y="122" width="12" height="14" rx="4" fill="#e5e7eb" />
+        <rect x="41" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <rect x="62" y="133" width="17" height="7" rx="3.5" fill="#18181b" />
+        <circle cx="60" cy="52" r="24" fill="#fbd3b6" />
+        <path
+          d="M36 46 C40 28, 56 26, 70 30 C78 32, 83 39, 84 47 C78 38, 69 37, 60 39 C51 41, 43 38, 36 46 Z"
+          fill="#231f20"
+        />
+        <circle cx="51" cy="54" r="3.4" fill="#1f2937" />
+        <circle cx="69" cy="54" r="3.4" fill="#1f2937" />
+        <path
+          d="M53 63 Q60 69 67 63"
+          stroke="#7c2d12"
+          stroke-width="2.2"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="51"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <circle
+          cx="69"
+          cy="54"
+          r="7"
+          stroke="#374151"
+          stroke-width="1.8"
+          fill="none"
+        />
+        <line
+          x1="58"
+          y1="54"
+          x2="62"
+          y2="54"
+          stroke="#374151"
+          stroke-width="1.8"
+        />
+      </symbol>
+    </svg>
+
+    <!-- =========================================================
+       SCREEN 1: "Who's visiting?" (Stepped Role Selector)
+       ========================================================= -->
+    <section
+      id="screen-intro"
+      class="screen fixed inset-0 z-50 flex flex-col justify-between bg-[#0c0c0f] px-4 py-8 sm:px-10 md:px-16 overflow-y-auto"
+    >
+      <!-- Top Header -->
+      <div class="max-w-5xl w-full mx-auto pt-2 sm:pt-6">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <!-- Quick Theme Dots (6 Vibrant Themes) -->
+          <div
+            class="flex items-center gap-2 shrink-0 bg-white/5 px-3 py-1.5 rounded-full border border-subtle"
+            title="Switch Theme"
+          >
+            <button
+              onclick="setTheme('coral')"
+              class="w-4 h-4 rounded-full bg-orange-500 ring-2 ring-white/20 hover:scale-125 transition"
+              title="Coral"
+              aria-label="Coral theme"
+            ></button>
+            <button
+              onclick="setTheme('emerald')"
+              class="w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-white/20 hover:scale-125 transition"
+              title="Emerald"
+              aria-label="Emerald theme"
+            ></button>
+            <button
+              onclick="setTheme('sky')"
+              class="w-4 h-4 rounded-full bg-sky-500 ring-2 ring-white/20 hover:scale-125 transition"
+              title="Sky"
+              aria-label="Sky theme"
+            ></button>
+            <button
+              onclick="setTheme('violet')"
+              class="w-4 h-4 rounded-full bg-violet-500 ring-2 ring-white/20 hover:scale-125 transition"
+              title="Violet"
+              aria-label="Violet theme"
+            ></button>
+            <button
+              onclick="setTheme('amber')"
+              class="w-4 h-4 rounded-full bg-amber-400 ring-2 ring-white/20 hover:scale-125 transition"
+              title="Amber"
+              aria-label="Amber theme"
+            ></button>
+            <button
+              onclick="setTheme('rose')"
+              class="w-4 h-4 rounded-full bg-rose-500 ring-2 ring-white/20 hover:scale-125 transition"
+              title="Rose"
+              aria-label="Rose theme"
+            ></button>
+          </div>
+        </div>
+
+        <h1
+          class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-none"
+        >
+          Who’s visiting?
+        </h1>
+        <p class="mt-3 text-sm sm:text-lg text-neutral-400 max-w-md">
+          Pick a step and I’ll take you straight to the good part.
+        </p>
+      </div>
+
+      <!-- Stepped Pill Cards + Floating Mini Avatar -->
+      <div
+        id="steps-container"
+        class="relative max-w-5xl w-full mx-auto mt-10 mb-6 flex flex-col gap-3 sm:gap-4"
+      >
+        <!-- Floating mini-character that jumps beside hovered card -->
+        <div
+          id="intro-avatar"
+          class="hidden sm:block absolute z-20 w-24 h-28 pointer-events-none float-bob"
+          style="top: -20px; left: 56%"
+        >
+          <svg class="w-full h-full drop-shadow-2xl">
+            <use href="#avatar-stand"></use>
+          </svg>
+        </div>
+
+        <!-- Card 1: Recruiter -->
+        <button
+          data-role="recruiter"
+          data-avatar-left="54%"
+          class="step-card w-[76%] sm:w-[52%] text-left bg-white text-neutral-900 rounded-r-full rounded-l-xl px-5 sm:px-8 py-4 sm:py-5 shadow-lg flex flex-col"
+        >
+          <span class="font-display text-xl sm:text-2xl font-bold"
+            >Recruiter</span
+          >
+          <span class="step-sub text-xs sm:text-sm text-neutral-500 mt-0.5"
+            >Experience, resume &amp; skills</span
+          >
+        </button>
+
+        <!-- Card 2: Client -->
+        <button
+          data-role="client"
+          data-avatar-left="63%"
+          class="step-card w-[82%] sm:w-[61%] text-left bg-white text-neutral-900 rounded-r-full rounded-l-xl px-5 sm:px-8 py-4 sm:py-5 shadow-lg flex flex-col"
+        >
+          <span class="font-display text-xl sm:text-2xl font-bold">Client</span>
+          <span class="step-sub text-xs sm:text-sm text-neutral-500 mt-0.5"
+            >What I can build for you</span
+          >
+        </button>
+
+        <!-- Card 3: Student -->
+        <button
+          data-role="student"
+          data-avatar-left="72%"
+          class="step-card w-[88%] sm:w-[70%] text-left bg-white text-neutral-900 rounded-r-full rounded-l-xl px-5 sm:px-8 py-4 sm:py-5 shadow-lg flex flex-col"
+        >
+          <span class="font-display text-xl sm:text-2xl font-bold"
+            >Student</span
+          >
+          <span class="step-sub text-xs sm:text-sm text-neutral-500 mt-0.5"
+            >IET Lucknow &amp; DSA notes</span
+          >
+        </button>
+
+        <!-- Card 4: Developer -->
+        <button
+          data-role="developer"
+          data-avatar-left="81%"
+          class="step-card w-[94%] sm:w-[79%] text-left bg-white text-neutral-900 rounded-r-full rounded-l-xl px-5 sm:px-8 py-4 sm:py-5 shadow-lg flex flex-col"
+        >
+          <span class="font-display text-xl sm:text-2xl font-bold"
+            >Developer</span
+          >
+          <span class="step-sub text-xs sm:text-sm text-neutral-500 mt-0.5"
+            >Projects &amp; MERN stack</span
+          >
+        </button>
+
+        <!-- Card 5: Just looking -->
+        <button
+          data-role="all"
+          data-avatar-left="90%"
+          class="step-card w-full sm:w-[88%] text-left bg-white text-neutral-900 rounded-r-full rounded-l-xl px-5 sm:px-8 py-4 sm:py-5 shadow-lg flex flex-col"
+        >
+          <span class="font-display text-xl sm:text-2xl font-bold"
+            >Just looking</span
+          >
+          <span class="step-sub text-xs sm:text-sm text-neutral-500 mt-0.5"
+            >The whole page</span
+          >
+        </button>
+      </div>
+
+      <div
+        class="max-w-5xl w-full mx-auto text-xs text-neutral-500 flex items-center justify-between"
+      >
+        <span>Orai → Lucknow, UP · India</span>
+        <span>Hover or tap any step to enter →</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       SCREEN 2: Animated Circular SVG Loader
+       ========================================================= -->
+    <section
+      id="screen-loader"
+      class="screen screen-hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0c0c0f] px-6 overflow-hidden"
+    >
+      <!-- Ambient Radial Glow -->
+      <div class="absolute inset-0 loader-glow pointer-events-none"></div>
+
+      <!-- Center Ring Assembly -->
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- Celebrating Mini Avatar on top -->
+        <div class="w-24 h-28 -mb-5 celebrate-bounce z-20">
+          <svg class="w-full h-full drop-shadow-2xl">
+            <use href="#avatar-celebrate"></use>
+          </svg>
+        </div>
+
+        <!-- SVG Progress Ring + Curved Rotating Text -->
+        <div
+          class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center"
+        >
+          <svg viewBox="0 0 260 260" class="w-full h-full overflow-visible">
+            <defs>
+              <!-- Path for top & bottom curved text -->
+              <path
+                id="textCirclePath"
+                d="M 130, 130 m -102, 0 a 102,102 0 1,1 204,0 a 102,102 0 1,1 -204,0"
+              />
+            </defs>
+
+            <!-- Outer subtle track -->
+            <circle
+              cx="130"
+              cy="130"
+              r="118"
+              fill="none"
+              stroke="rgba(255,255,255,0.08)"
+              stroke-width="1.5"
+            />
+
+            <!-- Rotating Curved Text: Payal Gupta • Developer / Builder • -->
+            <g class="spin-slow">
+              <text
+                fill="var(--accent)"
+                font-size="16"
+                font-weight="700"
+                font-family="Space Grotesk, Inter, sans-serif"
+                letter-spacing="2.8"
+              >
+                <textPath
+                  href="#textCirclePath"
+                  startOffset="25%"
+                  text-anchor="middle"
+                >
+                  Payal Gupta • Developer
+                </textPath>
+              </text>
+              <text
+                fill="rgba(255,255,255,0.55)"
+                font-size="16"
+                font-weight="700"
+                font-family="Space Grotesk, Inter, sans-serif"
+                letter-spacing="3.2"
+              >
+                <textPath
+                  href="#textCirclePath"
+                  startOffset="75%"
+                  text-anchor="middle"
+                >
+                  Builder • Analyst
+                </textPath>
+              </text>
+              <!-- Small accent dots -->
+              <circle cx="28" cy="130" r="4" fill="var(--accent)" />
+              <circle cx="232" cy="130" r="4" fill="var(--accent)" />
+            </g>
+
+            <!-- Background ring for progress -->
+            <circle
+              cx="130"
+              cy="130"
+              r="78"
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              stroke-width="6"
+            />
+
+            <!-- Animated SVG Progress Circle (r=78 => circumference ~ 490.09) -->
+            <circle
+              id="loader-ring"
+              cx="130"
+              cy="130"
+              r="78"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-dasharray="490.09"
+              stroke-dashoffset="490.09"
+              transform="rotate(-90 130 130)"
+            />
+          </svg>
+
+          <!-- Center Counter -->
+          <div
+            class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
+          >
+            <div
+              class="font-display text-5xl sm:text-6xl font-bold text-white tracking-tight"
+            >
+              <span id="loader-percent">0</span
+              ><span class="text-accent text-2xl sm:text-3xl align-top">%</span>
+            </div>
+            <span
+              id="loader-role-label"
+              class="mt-1 text-xs uppercase tracking-widest text-neutral-400"
+            >
+              Entering Portfolio
+            </span>
+          </div>
+        </div>
+
+        <p class="mt-3 text-sm text-neutral-300 font-medium">
+          <span class="text-white font-bold">2027</span> · Welcome in
+        </p>
+      </div>
+
+      <!-- Bottom Loader Bar -->
+      <div
+        class="absolute bottom-8 left-0 right-0 max-w-4xl mx-auto px-6 flex items-center justify-between text-xs sm:text-sm text-neutral-400"
+      >
+        <span>Loading your custom view...</span>
+        <button
+          id="btn-skip-loader"
+          class="text-white font-semibold underline underline-offset-4 hover:text-accent transition px-2 py-1"
+        >
+          Skip
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       SCREEN 3: Main Interactive Portfolio
+       ========================================================= -->
+    <div
+      id="screen-main"
+      class="screen screen-hidden min-h-screen flex flex-col"
+    >
+      <!-- Floating Navbar -->
+      <header class="sticky top-3 z-40 px-4 mt-3">
+        <nav
+          class="max-w-5xl mx-auto bg-[#14141a]/85 backdrop-blur-md border border-subtle rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl"
+        >
+          <a
+            href="#top"
+            class="font-display font-bold text-sm sm:text-base tracking-tight flex items-center gap-2"
+          >
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-accent inline-block"
+            ></span>
+            Payal Gupta
+          </a>
+
+          <!-- Desktop Links -->
+          <div
+            class="hidden md:flex items-center gap-6 text-xs font-medium text-neutral-300"
+          >
+            <a href="#journey" class="hover:text-white transition">About</a>
+            <a href="#projects" class="hover:text-white transition">Projects</a>
+            <a href="#stack" class="hover:text-white transition">Skills</a>
+            <a href="#contact" class="hover:text-white transition">Contact</a>
+          </div>
+
+          <!-- Theme Switcher, Resume & Replay -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div
+              class="hidden sm:flex items-center gap-1.5 bg-white/5 px-2.5 py-1.5 rounded-full border border-subtle"
+            >
+              <button
+                onclick="setTheme('coral')"
+                class="w-3.5 h-3.5 rounded-full bg-orange-500 hover:scale-125 transition"
+                title="Coral theme"
+                aria-label="Coral theme"
+              ></button>
+              <button
+                onclick="setTheme('emerald')"
+                class="w-3.5 h-3.5 rounded-full bg-emerald-500 hover:scale-125 transition"
+                title="Emerald theme"
+                aria-label="Emerald theme"
+              ></button>
+              <button
+                onclick="setTheme('sky')"
+                class="w-3.5 h-3.5 rounded-full bg-sky-500 hover:scale-125 transition"
+                title="Sky theme"
+                aria-label="Sky theme"
+              ></button>
+              <button
+                onclick="setTheme('violet')"
+                class="w-3.5 h-3.5 rounded-full bg-violet-500 hover:scale-125 transition"
+                title="Violet theme"
+                aria-label="Violet theme"
+              ></button>
+              <button
+                onclick="setTheme('amber')"
+                class="w-3.5 h-3.5 rounded-full bg-amber-400 hover:scale-125 transition"
+                title="Amber theme"
+                aria-label="Amber theme"
+              ></button>
+              <button
+                onclick="setTheme('rose')"
+                class="w-3.5 h-3.5 rounded-full bg-rose-500 hover:scale-125 transition"
+                title="Rose theme"
+                aria-label="Rose theme"
+              ></button>
+            </div>
+            <button
+              onclick="openResumeModal()"
+              class="text-xs font-semibold bg-elevated border border-subtle text-white hover:border-accent hover:text-accent transition rounded-full px-3 py-1.5"
+            >
+              Resume Preview
+            </button>
+            <a
+              href="https://drive.google.com/file/d/1NC3JaSkhDURvzAWlgpFsvmBejvIRUAsy/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold bg-accent text-black hover:opacity-90 transition rounded-full px-3.5 py-1.5 whitespace-nowrap"
+            >
+              View / Download Resume
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top" class="flex-1">
+        <!-- Role Personalized Banner -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
+          <div
+            id="role-banner"
+            class="bg-accent-soft border border-accent/30 rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm"
+          >
+            <p id="role-banner-text" class="text-neutral-100">
+              Showing the full interactive portfolio of Payal Gupta — MCA '28 at
+              IET Lucknow.
+            </p>
+            <a
+              id="role-banner-cta"
+              href="#projects"
+              class="text-accent font-semibold hover:underline shrink-0"
+            >
+              Jump to projects →
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section
+          class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20"
+        >
+          <h2
+            class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight max-w-3xl"
+          >
+            I’m Payal Gupta. I build
+            <span class="text-accent">full-stack web products</span> &amp; data
+            solutions.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-neutral-400 max-w-2xl">
+            Master of Computer Applications (<strong class="text-white"
+              >MCA '28</strong
+            >) at <strong class="text-white">IET Lucknow</strong> • Full-Stack
+            MERN Developer &amp; Data Analytics Enthusiast.
+          </p>
+
+          <!-- Exact Contact & Social Row -->
+          <div class="flex flex-wrap items-center gap-2.5 mt-6">
+            <button
+              onclick="copyEmail()"
+              class="inline-flex items-center gap-2 bg-surface border border-subtle hover:border-accent text-xs font-medium text-neutral-200 px-3.5 py-2 rounded-full transition"
+              title="Copy Email"
+            >
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              payalstudy.786@gmail.com
+            </button>
+            <a
+              href="tel:+919125630101"
+              class="inline-flex items-center gap-2 bg-surface border border-subtle hover:border-accent text-xs font-medium text-neutral-200 px-3.5 py-2 rounded-full transition"
+            >
+              +91-9125630101
+            </a>
+            <a
+              href="https://github.com/Gpayuu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 bg-surface border border-subtle hover:border-accent text-xs font-medium text-neutral-200 px-3.5 py-2 rounded-full transition"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/payal-gupta23/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 bg-surface border border-subtle hover:border-accent text-xs font-medium text-neutral-200 px-3.5 py-2 rounded-full transition"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href="https://drive.google.com/file/d/1NC3JaSkhDURvzAWlgpFsvmBejvIRUAsy/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 bg-accent-soft border border-accent/40 text-xs font-semibold text-accent px-3.5 py-2 rounded-full hover:bg-accent hover:text-black transition"
+            >
+              Resume PDF ↗
+            </a>
+          </div>
+
+          <!-- Quick Highlights Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
+            <div class="bg-surface border border-subtle rounded-2xl p-4">
+              <span
+                class="text-[11px] uppercase tracking-wider text-neutral-400"
+                >Currently</span
+              >
+              <p class="font-display font-bold text-white mt-1">
+                MCA '28 · IET Lucknow
+              </p>
+              <p class="text-xs text-neutral-400 mt-0.5">
+                CUET-PG 2026 Qualified (Score: 188)
+              </p>
+            </div>
+            <div class="bg-surface border border-subtle rounded-2xl p-4">
+              <span
+                class="text-[11px] uppercase tracking-wider text-neutral-400"
+                >Problem Solving</span
+              >
+              <p class="font-display font-bold text-white mt-1">
+                DSA &amp; Coding Competitions
+              </p>
+              <p class="text-xs text-neutral-400 mt-0.5">
+                Runner-Up, IET Lucknow DSA Competition
+              </p>
+            </div>
+            <div class="bg-surface border border-subtle rounded-2xl p-4">
+              <span
+                class="text-[11px] uppercase tracking-wider text-neutral-400"
+                >Leadership</span
+              >
+              <p class="font-display font-bold text-white mt-1">
+                DSW Committee &amp; Jindal Steel
+              </p>
+              <p class="text-xs text-neutral-400 mt-0.5">
+                Student Coordinator &amp; ex-Support Leader
+              </p>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3 mt-7">
+            <a
+              href="#projects"
+              class="bg-white text-neutral-900 hover:bg-accent hover:text-black font-semibold text-sm rounded-full px-6 py-3 transition"
+            >
+              See my work ↓
+            </a>
+            <button
+              onclick="openResumeModal()"
+              class="bg-elevated border border-subtle hover:border-accent text-white font-semibold text-sm rounded-full px-6 py-3 transition"
+            >
+              Open Resume Preview
+            </button>
+            <a
+              href="#contact"
+              class="bg-surface border border-subtle hover:border-accent text-neutral-200 font-semibold text-sm rounded-full px-6 py-3 transition"
+            >
+              Let’s connect
+            </a>
+          </div>
+
+          <!-- INTERACTIVE P-A-Y-A-L LETTER PLAYGROUND -->
+          <div class="mt-20 sm:mt-24 pt-12 relative">
+            <!-- Floating Avatar + Speech Bubble -->
+            <div
+              id="hero-avatar-wrapper"
+              class="absolute top-0 z-20 -translate-x-1/2 flex flex-col items-center pointer-events-none"
+              style="left: 10%"
+            >
+              <!-- Speech Bubble -->
+              <div
+                class="bg-elevated border border-accent/40 text-white text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-xl shadow-xl mb-1.5 whitespace-nowrap max-w-[240px] sm:max-w-none text-center"
+              >
+                <span id="hero-bubble-text"
+                  >Projects — IET Lucknow Hostel ERP &amp; MERN</span
+                >
+              </div>
+              <!-- Mini Character -->
+              <div class="w-16 h-20 sm:w-20 sm:h-24 float-bob">
+                <svg class="w-full h-full drop-shadow-xl">
+                  <use href="#avatar-stand"></use>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Big Letters Row -->
+            <div
+              id="hero-letters"
+              class="grid grid-cols-5 text-center pt-16 sm:pt-20 border-b border-subtle pb-4"
+            >
+              <div
+                data-index="0"
+                data-msg="Projects — IET Lucknow Hostel ERP & MERN"
+                class="hero-letter active font-display font-bold text-6xl sm:text-8xl md:text-9xl text-white"
+              >
+                P
+              </div>
+              <div
+                data-index="1"
+                data-msg="APIs & Analytics (MERN + Python/SQL)"
+                class="hero-letter font-display font-bold text-6xl sm:text-8xl md:text-9xl text-white"
+              >
+                A
+              </div>
+              <div
+                data-index="2"
+                data-msg="Your go-to builder (IET Lucknow MCA '28)"
+                class="hero-letter font-display font-bold text-6xl sm:text-8xl md:text-9xl text-white"
+              >
+                Y
+              </div>
+              <div
+                data-index="3"
+                data-msg="Always shipping (Hostel ERP v1.0 Beta)"
+                class="hero-letter font-display font-bold text-6xl sm:text-8xl md:text-9xl text-white"
+              >
+                A
+              </div>
+              <div
+                data-index="4"
+                data-msg="Lucknow based (Leadership & DSW)"
+                class="hero-letter font-display font-bold text-6xl sm:text-8xl md:text-9xl text-white"
+              >
+                L
+              </div>
+            </div>
+            <p class="text-center text-xs text-neutral-500 mt-3">
+              Hover or tap each letter above to move mini Payal
+            </p>
+          </div>
+        </section>
+
+        <!-- =====================================================
+           JOURNEY TIMELINE SECTION (Education & Leadership)
+           ===================================================== -->
+        <section
+          id="journey"
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-subtle"
+        >
+          <div class="reveal mb-12">
+            <span
+              class="text-xs uppercase tracking-widest text-accent font-semibold"
+              >Education &amp; Leadership</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-2"
+            >
+              Nobody starts full stack.
+            </h2>
+            <p class="text-neutral-400 text-sm sm:text-base mt-2 max-w-xl">
+              From BCA classrooms in Gwalior to leading customer support
+              operations and building MERN &amp; data analytics projects during
+              my MCA at IET Lucknow.
+            </p>
+          </div>
+
+          <div
+            class="relative border-l border-subtle ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-10"
+          >
+            <!-- Milestone 1 -->
+            <div
+              class="reveal relative bg-surface border border-subtle rounded-2xl p-6 hover:border-accent/50 transition"
+            >
+              <span
+                class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-accent ring-4 ring-[#0c0c0f]"
+              ></span>
+              <span
+                class="font-display text-xs font-bold text-accent tracking-widest"
+                >2022 – 2025 · GWALIOR, MP</span
+              >
+              <h3
+                class="font-display text-xl sm:text-2xl font-bold text-white mt-1"
+              >
+                Bachelor of Computer Applications (BCA)
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2">
+                Govt. Kamla Raja Girls Post Graduate Autonomous College (Jiwaji
+                University), Gwalior, MP. Built strong fundamentals in Java,
+                C++, Python, DBMS, SQL, and web development.
+              </p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div
+              class="reveal relative bg-surface border border-subtle rounded-2xl p-6 hover:border-accent/50 transition"
+            >
+              <span
+                class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-accent ring-4 ring-[#0c0c0f]"
+              ></span>
+              <span
+                class="font-display text-xs font-bold text-accent tracking-widest"
+                >PREVIOUS · INDIA</span
+              >
+              <h3
+                class="font-display text-xl sm:text-2xl font-bold text-white mt-1"
+              >
+                Customer Support Leader — Jindal Steel and Pipe Corporation
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2">
+                Led client communication and support operations, coordinated
+                cross-functional workflows and issue-tracking.
+              </p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div
+              class="reveal relative bg-surface border border-subtle rounded-2xl p-6 hover:border-accent/50 transition"
+            >
+              <span
+                class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-accent ring-4 ring-[#0c0c0f]"
+              ></span>
+              <span
+                class="font-display text-xs font-bold text-accent tracking-widest"
+                >2026 – 2028 · LUCKNOW, UP</span
+              >
+              <h3
+                class="font-display text-xl sm:text-2xl font-bold text-white mt-1"
+              >
+                Master of Computer Applications (MCA) — 1st Year
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2">
+                Institute of Engineering and Technology (IET), Lucknow, UP.
+                Qualified
+                <strong class="text-white">CUET-PG 2026 (Score: 188)</strong>.
+              </p>
+            </div>
+
+            <!-- Milestone 4 -->
+            <div
+              class="reveal relative bg-surface border border-subtle rounded-2xl p-6 hover:border-accent/50 transition"
+            >
+              <span
+                class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-accent ring-4 ring-[#0c0c0f]"
+              ></span>
+              <span
+                class="font-display text-xs font-bold text-accent tracking-widest"
+                >2026 – PRESENT · IET LUCKNOW</span
+              >
+              <h3
+                class="font-display text-xl sm:text-2xl font-bold text-white mt-1"
+              >
+                Student Coordinator &amp; Leadership Member — DSW Committee
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2">
+                Dean of Student Welfare (DSW) Committee, IET Lucknow.
+                Coordinated student welfare initiatives, academic events, and
+                communication between students and faculty.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+           ACCORDION PROJECTS SECTION
+           ===================================================== -->
+        <section
+          id="projects"
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-subtle"
+        >
+          <div
+            class="reveal mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+          >
+            <div>
+              <span
+                class="text-xs uppercase tracking-widest text-accent font-semibold"
+                >Selected Work</span
+              >
+              <h2
+                class="font-display text-3xl sm:text-5xl font-bold text-white mt-2"
+              >
+                Four builds. All real.
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-400 max-w-xs">
+              Click any project to expand architecture, impact, and GitHub
+              links.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Project 1 (FLAGSHIP): IET Lucknow Multi-Hostel ERP & Help Desk Portal -->
+            <div
+              class="accordion-item open reveal bg-surface border border-accent/60 rounded-2xl overflow-hidden shadow-lg shadow-orange-500/5"
+            >
+              <button
+                class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-white/[0.02] transition"
+              >
+                <div class="pr-3">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h3
+                      class="font-display text-lg sm:text-2xl font-bold text-white"
+                    >
+                      IET Lucknow Multi-Hostel ERP &amp; Help Desk Portal
+                    </h3>
+                    <span
+                      class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent text-black"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-black animate-pulse"
+                      ></span>
+                      Live Beta · v1.0
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+                    Flagship • Full-Stack MERN • Deployed on Vercel (v1.0 Beta)
+                  </p>
+                </div>
+                <svg
+                  class="accordion-chevron w-5 h-5 text-accent shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div
+                  class="accordion-inner px-5 sm:px-7 pb-6 pt-1 border-t border-subtle"
+                >
+                  <ul
+                    class="mt-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed"
+                  >
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Unified role-based dashboards with hostel-scoped access
+                      (Chief Warden, Hostel Wardens, and Students — covering
+                      Gargi &amp; Apala hostels).
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Geo-fenced live attendance tracking with monthly
+                      attendance calendar view.
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Complaint ticketing &amp; help desk workflow with status
+                      tracking, leave requests, and digital gate passes.
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Fee receipt uploads via Multer, mess menu management &amp;
+                      meal ratings, and digital notice board.
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Deployed end-to-end on Vercel with MongoDB Atlas &amp;
+                      secure CORS/environment configuration.
+                    </li>
+                  </ul>
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-3 mt-5"
+                  >
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-accent-soft text-accent font-medium"
+                        >React.js</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Tailwind CSS</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Node.js</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Express.js</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >MongoDB</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Multer</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Vercel</span
+                      >
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href="https://iet-lucknow-hostel-erp-frontend.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-accent text-black hover:opacity-90 transition rounded-full px-4 py-1.5"
+                      >
+                        Live Demo ↗
+                      </a>
+                      <a
+                        href="https://github.com/Gpayuu/IET_Hostel_ERP_PORTAL"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/5 border border-subtle text-white hover:border-accent hover:text-accent transition rounded-full px-4 py-1.5"
+                      >
+                        GitHub Repo ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2: Study Buddy -->
+            <div
+              class="accordion-item reveal bg-surface border border-subtle rounded-2xl overflow-hidden"
+            >
+              <button
+                class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-white/[0.02] transition"
+              >
+                <div>
+                  <h3
+                    class="font-display text-lg sm:text-2xl font-bold text-white"
+                  >
+                    Study Buddy
+                  </h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">
+                    Full-stack student productivity suite · MERN &amp; MVC
+                  </p>
+                </div>
+                <svg
+                  class="accordion-chevron w-5 h-5 text-accent shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div
+                  class="accordion-inner px-5 sm:px-7 pb-6 pt-1 border-t border-subtle"
+                >
+                  <ul
+                    class="mt-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed"
+                  >
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Full-stack student productivity suite with collaborative
+                      study spaces, focus tracking tools, and custom Pomodoro
+                      timers.
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Secure RESTful endpoints for task scheduling, note
+                      persistence, and interactive state management with clean
+                      MVC architecture.
+                    </li>
+                  </ul>
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-3 mt-5"
+                  >
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-accent-soft text-accent font-medium"
+                        >React</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Node.js</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Express.js</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >MongoDB</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Tailwind CSS</span
+                      >
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href="https://study-buddy-ecru-pi.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-accent text-black hover:opacity-90 transition rounded-full px-4 py-1.5"
+                      >
+                        Live Demo ↗
+                      </a>
+                      <a
+                        href="https://github.com/Gpayuu/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/5 border border-subtle text-white hover:border-accent hover:text-accent transition rounded-full px-4 py-1.5"
+                      >
+                        GitHub Repo ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2: Telecom Customer Churn -->
+            <div
+              class="accordion-item reveal bg-surface border border-subtle rounded-2xl overflow-hidden"
+            >
+              <button
+                class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-white/[0.02] transition"
+              >
+                <div>
+                  <h3
+                    class="font-display text-lg sm:text-2xl font-bold text-white"
+                  >
+                    Telecom Customer Churn &amp; Retention Analytics
+                  </h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">
+                    End-to-end analytics across 7,040+ accounts · Python &amp;
+                    SQL
+                  </p>
+                </div>
+                <svg
+                  class="accordion-chevron w-5 h-5 text-accent shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div
+                  class="accordion-inner px-5 sm:px-7 pb-6 pt-1 border-t border-subtle"
+                >
+                  <ul
+                    class="mt-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed"
+                  >
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      End-to-end churn analysis across 7,040+ accounts
+                      identifying high-risk cohorts using advanced SQL queries
+                      (CTEs, Window Functions) and automated SQLAlchemy
+                      pipelines.
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Inferential statistical testing (Chi-Square &amp;
+                      Two-Sample T-Tests, p &lt; 0.001) to validate churn
+                      drivers.
+                    </li>
+                  </ul>
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-3 mt-5"
+                  >
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-accent-soft text-accent font-medium"
+                        >Python</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >SQL (MySQL)</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Pandas</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >SciPy</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Seaborn</span
+                      >
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href="https://github.com/AbhiDevp151/telco-customer-churn-analytics"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/5 border border-subtle text-white hover:border-accent hover:text-accent transition rounded-full px-4 py-1.5"
+                      >
+                        GitHub Repo ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3: Library Management System -->
+            <!-- <div
+              class="accordion-item reveal bg-surface border border-subtle rounded-2xl overflow-hidden"
+            >
+              <button
+                class="accordion-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-white/[0.02] transition"
+              >
+                <div>
+                  <h3
+                    class="font-display text-lg sm:text-2xl font-bold text-white"
+                  >
+                    Library Management System
+                  </h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">
+                    Role-based web app with JWT auth · MERN Stack
+                  </p>
+                </div>
+                <svg
+                  class="accordion-chevron w-5 h-5 text-accent shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div
+                  class="accordion-inner px-5 sm:px-7 pb-6 pt-1 border-t border-subtle"
+                >
+                  <ul
+                    class="mt-4 space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed"
+                  >
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      End-to-end library workflow web app with automated book
+                      cataloging, issuing, returning, and peer-to-peer
+                      exchanges.
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                      ></span>
+                      Role-based access control (Admin/Student) via JWT
+                      authentication, optimized schemas, and real-time inventory
+                      queries.
+                    </li>
+                  </ul>
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-3 mt-5"
+                  >
+                    <div class="flex flex-wrap gap-2">
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-accent-soft text-accent font-medium"
+                        >MERN Stack</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >JWT</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >Tailwind CSS</span
+                      >
+                      <span
+                        class="text-xs px-3 py-1 rounded-full bg-white/5 text-neutral-200"
+                        >REST APIs</span
+                      >
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href="https://iet-lucknow-hostel-erp-frontend.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-accent text-black hover:opacity-90 transition rounded-full px-4 py-1.5"
+                      >
+                        Live Demo ↗
+                      </a>
+                      <a
+                        href="https://github.com/Gpayuu/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/5 border border-subtle text-white hover:border-accent hover:text-accent transition rounded-full px-4 py-1.5"
+                      >
+                        GitHub Repo ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </section>
+
+        <!-- =====================================================
+           ACHIEVEMENTS & CERTIFICATIONS GRID
+           ===================================================== -->
+        <section
+          id="achievements"
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-subtle"
+        >
+          <div class="reveal mb-10">
+            <span
+              class="text-xs uppercase tracking-widest text-accent font-semibold"
+              >Milestones</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-2"
+            >
+              Achievements &amp; Certifications.
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal"
+          >
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-5 hover:border-accent/50 transition"
+            >
+              <span
+                class="text-xs font-bold text-accent uppercase tracking-wider"
+                >Problem Solving</span
+              >
+              <h3 class="font-display text-lg font-bold text-white mt-1">
+                DSA &amp; LeetCode Practice
+              </h3>
+              <p class="text-xs text-neutral-400 mt-1.5">
+                Consistent problem solving across data structures, algorithms,
+                and competitive coding challenges.
+              </p>
+            </div>
+
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-5 hover:border-accent/50 transition"
+            >
+              <span
+                class="text-xs font-bold text-accent uppercase tracking-wider"
+                >Competition</span
+              >
+              <h3 class="font-display text-lg font-bold text-white mt-1">
+                Runner-Up · DSA Coding
+              </h3>
+              <p class="text-xs text-neutral-400 mt-1.5">
+                Runner-Up in the college-level DSA Problem Solving Coding
+                Competition at IET Lucknow.
+              </p>
+            </div>
+
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-5 hover:border-accent/50 transition"
+            >
+              <span
+                class="text-xs font-bold text-accent uppercase tracking-wider"
+                >Competitive Programming</span
+              >
+              <h3 class="font-display text-lg font-bold text-white mt-1">
+                LeetCode Rating: 1567
+              </h3>
+              <p class="text-xs text-neutral-400 mt-1.5">
+                600+ problems solved across LeetCode &amp; CodeChef.
+              </p>
+            </div>
+
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-5 hover:border-accent/50 transition"
+            >
+              <span
+                class="text-xs font-bold text-accent uppercase tracking-wider"
+                >Certifications</span
+              >
+              <h3 class="font-display text-lg font-bold text-white mt-1">
+                Data Analyst &amp; Python
+              </h3>
+              <p class="text-xs text-neutral-400 mt-1.5">
+                Data Analyst Certification (LinkedIn Learning) &amp; Python
+                Certification (Simplilearn).
+              </p>
+            </div>
+
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-5 hover:border-accent/50 transition sm:col-span-2 lg:col-span-2"
+            >
+              <span
+                class="text-xs font-bold text-accent uppercase tracking-wider"
+                >Hackathons</span
+              >
+              <h3 class="font-display text-lg font-bold text-white mt-1">
+                WeMakeDevs Hackathons
+              </h3>
+              <p class="text-xs text-neutral-400 mt-1.5">
+                Certificate of Participation &amp; Project Showcase —
+                collaborating, shipping prototypes, and presenting technical
+                solutions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+           TECHNICAL SKILLS SECTION
+           ===================================================== -->
+        <section
+          id="stack"
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-subtle"
+        >
+          <div class="reveal mb-10">
+            <span
+              class="text-xs uppercase tracking-widest text-accent font-semibold"
+              >Technical Skills</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-2"
+            >
+              Tools I build with.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal">
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Languages
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Java</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Python</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >JavaScript</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >C++</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >SQL</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >HTML5</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >CSS3</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Web &amp; Frameworks
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >React</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Node.js</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Express.js</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Next.js</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >RESTful APIs</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Data / AI &amp; ML
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Python</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >NumPy</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Pandas</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Scikit-Learn</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >PyTorch</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Gen AI fundamentals</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Power BI</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Matplotlib</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Seaborn</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Databases &amp; Tools
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >MongoDB</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >MySQL</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Multer</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Postman</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Git</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >GitHub</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Vercel</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >VS Code</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                AI ENGINEER &amp; ML
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Pytorch</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Pandas</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >NumPy</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Matplotlib</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Seaborn</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Scikit-learn</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >ML Fundamentals</span
+                >
+
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >DL Fundamentals</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Databases &amp; Tools
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >MongoDB</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >MySQL</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >JupyterLab</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Git &amp; GitHub</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Postman</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >VS Code</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >XAMPP</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-6 md:col-span-2"
+            >
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Core CS
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Data Structures &amp; Algorithms</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >OOP</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >DBMS</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Operating Systems</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Computer Networks</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+           TECH STACK SECTION
+           ===================================================== -->
+        <section
+          id="stack"
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-subtle"
+        >
+          <div class="reveal mb-10">
+            <span
+              class="text-xs uppercase tracking-widest text-accent font-semibold"
+              >Tech Stack</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-2"
+            >
+              Tools I build with.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 reveal">
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Frontend
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >React.js</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Next.js (learning)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >HTML5 / CSS3 / JS</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-surface border border-subtle rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Backend &amp; Database
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >Node.js</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Express.js</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >MongoDB</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Mongoose</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Postman</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="bg-surface border border-subtle rounded-2xl p-6 md:col-span-2"
+            >
+              <h3 class="font-display text-lg font-bold text-white mb-3">
+                Languages, DSA &amp; Certifications
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent text-xs font-semibold"
+                  >C++ (DSA on LeetCode)</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >C</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >Python</span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-white/5 text-neutral-200 text-xs font-medium"
+                  >SQL (HackerRank Certified)</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+           "WHAT CAN I DO FOR YOU?" — 3-Tab Contact Builder
+           ===================================================== -->
+        <section
+          id="contact"
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-t border-subtle"
+        >
+          <div class="reveal mb-8">
+            <span
+              class="text-xs uppercase tracking-widest text-accent font-semibold"
+              >Get In Touch</span
+            >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold text-white mt-2"
+            >
+              What can I do for you?
+            </h2>
+          </div>
+
+          <div
+            class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          >
+            <!-- Left Tabs + Prompt Chips -->
+            <div class="lg:col-span-6 space-y-5">
+              <div
+                class="inline-flex bg-surface border border-subtle p-1 rounded-full"
+              >
+                <button
+                  data-tab="recruiter"
+                  class="contact-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-accent text-black transition"
+                >
+                  Recruiter
+                </button>
+                <button
+                  data-tab="client"
+                  class="contact-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-neutral-300 hover:text-white transition"
+                >
+                  Client
+                </button>
+                <button
+                  data-tab="student"
+                  class="contact-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-neutral-300 hover:text-white transition"
+                >
+                  Student
+                </button>
+              </div>
+
+              <div class="bg-surface border border-subtle rounded-2xl p-5">
+                <p class="text-xs text-neutral-400 mb-3">
+                  Quick-pick a message topic:
+                </p>
+                <div id="contact-chips" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Right Live Draft Preview -->
+            <div
+              class="lg:col-span-6 bg-white text-neutral-900 rounded-3xl p-6 sm:p-7 shadow-2xl"
+            >
+              <p class="font-display font-bold text-lg">Hi Payal,</p>
+              <textarea
+                id="contact-draft"
+                rows="4"
+                class="w-full mt-3 text-sm text-neutral-700 bg-neutral-100 rounded-xl p-3.5 outline-none focus:ring-2 focus:ring-orange-400 resize-none"
+              ></textarea>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <a
+                  id="mailto-draft-btn"
+                  href="mailto:payalstudy.786@gmail.com"
+                  class="bg-neutral-900 text-white hover:bg-black text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition"
+                >
+                  Send via Email
+                </a>
+                <button
+                  onclick="copyMessageDraft()"
+                  class="bg-neutral-200 text-neutral-900 hover:bg-neutral-300 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition"
+                >
+                  Copy draft
+                </button>
+                <button
+                  onclick="copyEmail()"
+                  class="bg-neutral-200 text-neutral-900 hover:bg-neutral-300 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition"
+                >
+                  Copy email
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- =====================================================
+         FOOTER: Live Lucknow IST Time, Copy Email, Replay Intro
+         ===================================================== -->
+      <footer class="border-t border-subtle bg-[#0a0a0d] mt-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+          <div
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6"
+          >
+            <div>
+              <h2
+                class="font-display text-3xl sm:text-5xl font-bold text-white"
+              >
+                Let’s build it.
+              </h2>
+              <p class="text-sm text-neutral-400 mt-2">
+                It’s
+                <span
+                  id="lucknow-time"
+                  class="text-white font-semibold tabular-nums"
+                  >--:--</span
+                >
+                in Lucknow, India (IST).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button
+                onclick="copyEmail()"
+                class="bg-white text-neutral-900 hover:bg-accent hover:text-black font-semibold text-sm px-5 py-2.5 rounded-full transition"
+              >
+                Copy email
+              </button>
+              <button
+                onclick="replayIntro()"
+                class="bg-elevated border border-subtle hover:border-accent text-white font-semibold text-sm px-5 py-2.5 rounded-full transition"
+              >
+                Replay the intro
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 pt-6 border-t border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500"
+          >
+            <p
+              class="font-display text-base sm:text-xl font-bold text-neutral-200 tracking-tight break-all"
+            >
+              payalstudy.786@gmail.com
+            </p>
+            <div
+              class="flex flex-wrap items-center gap-4 text-neutral-300 font-medium"
+            >
+              <div
+                class="flex items-center gap-1.5 bg-white/5 px-2.5 py-1.5 rounded-full border border-subtle"
+                title="Switch Theme"
+              >
+                <button
+                  onclick="setTheme('coral')"
+                  class="w-3.5 h-3.5 rounded-full bg-orange-500 hover:scale-125 transition"
+                  title="Coral"
+                  aria-label="Coral theme"
+                ></button>
+                <button
+                  onclick="setTheme('emerald')"
+                  class="w-3.5 h-3.5 rounded-full bg-emerald-500 hover:scale-125 transition"
+                  title="Emerald"
+                  aria-label="Emerald theme"
+                ></button>
+                <button
+                  onclick="setTheme('sky')"
+                  class="w-3.5 h-3.5 rounded-full bg-sky-500 hover:scale-125 transition"
+                  title="Sky"
+                  aria-label="Sky theme"
+                ></button>
+                <button
+                  onclick="setTheme('violet')"
+                  class="w-3.5 h-3.5 rounded-full bg-violet-500 hover:scale-125 transition"
+                  title="Violet"
+                  aria-label="Violet theme"
+                ></button>
+                <button
+                  onclick="setTheme('amber')"
+                  class="w-3.5 h-3.5 rounded-full bg-amber-400 hover:scale-125 transition"
+                  title="Amber"
+                  aria-label="Amber theme"
+                ></button>
+                <button
+                  onclick="setTheme('rose')"
+                  class="w-3.5 h-3.5 rounded-full bg-rose-500 hover:scale-125 transition"
+                  title="Rose"
+                  aria-label="Rose theme"
+                ></button>
+              </div>
+              <a
+                href="https://github.com/Gpayuu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/payal-gupta23/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition"
+                >LinkedIn</a
+              >
+              <a
+                href="https://drive.google.com/file/d/1NC3JaSkhDURvzAWlgpFsvmBejvIRUAsy/view?usp=drivesdk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-accent transition"
+                >Resume PDF</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =========================================================
+       INTERACTIVE RESUME PREVIEW MODAL
+       ========================================================= -->
+    <div
+      id="resume-modal"
+      class="screen screen-hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
+      <div
+        class="bg-[#14141a] border border-subtle rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative"
+      >
+        <div
+          class="flex items-start justify-between gap-4 pb-5 border-b border-subtle"
+        >
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Payal Gupta
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+              payalstudy.786@gmail.com · +91-9125630101 · Lucknow, UP
+            </p>
+          </div>
+          <button
+            onclick="closeResumeModal()"
+            class="text-neutral-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-full w-9 h-9 flex items-center justify-center shrink-0 transition"
+            aria-label="Close Resume Preview"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div
+          class="space-y-5 mt-5 text-xs sm:text-sm text-neutral-300 leading-relaxed"
+        >
+          <div>
+            <h4
+              class="font-display text-sm font-bold uppercase tracking-wider text-accent mb-1.5"
+            >
+              Education
+            </h4>
+            <p>
+              <strong class="text-white">MCA (2026–2028)</strong> — Institute of
+              Engineering and Technology (IET), Lucknow, UP (CUET-PG 2026 Score:
+              188)
+            </p>
+            <p class="mt-1">
+              <strong class="text-white">BCA (2022–2025)</strong> — Govt. Kamla
+              Raja Girls PG Autonomous College (Jiwaji University), Gwalior, MP
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="font-display text-sm font-bold uppercase tracking-wider text-accent mb-1.5"
+            >
+              Leadership &amp; Experience
+            </h4>
+            <p>
+              <strong class="text-white"
+                >Student Coordinator &amp; Leadership Member
+                (2026–Present)</strong
+              >
+              — DSW Committee, IET Lucknow. Coordinated student welfare
+              initiatives, academic events, and student-faculty communication.
+            </p>
+            <p class="mt-1">
+              <strong class="text-white"
+                >Customer Support Leader (Previous)</strong
+              >
+              — Jindal Steel and Pipe Corporation (India). Led client
+              communication, support operations, and cross-functional
+              issue-tracking.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="font-display text-sm font-bold uppercase tracking-wider text-accent mb-1.5"
+            >
+              Key Projects
+            </h4>
+            <p>
+              <strong class="text-white"
+                >IET Lucknow Multi-Hostel ERP &amp; Help Desk Portal (v1.0
+                Beta):</strong
+              >
+              Flagship MERN web app deployed on Vercel with role-based
+              dashboards (Chief Warden, Wardens, Students), geo-fenced
+              attendance, complaints/ticketing, leave &amp; gate passes, Multer
+              fee receipt uploads, and mess management.
+              <a
+                href="https://iet-lucknow-hostel-erp-frontend.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent hover:underline font-medium"
+                >Live Demo ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/Gpayuu/IET_Hostel_ERP_PORTAL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent hover:underline font-medium"
+                >GitHub Repo ↗</a
+              >
+            </p>
+            <p class="mt-1">
+              <strong class="text-white">Study Buddy:</strong> Full-stack MERN
+              productivity suite with collaborative study spaces, Pomodoro
+              timers, RESTful APIs &amp; MVC architecture.
+            </p>
+            <p class="mt-1">
+              <strong class="text-white"
+                >Telecom Customer Churn &amp; Retention Analytics:</strong
+              >
+              Python, MySQL (CTEs, Window Functions), SQLAlchemy, SciPy
+              (Chi-Square &amp; T-Tests, p &lt; 0.001) on 7,040+ accounts.
+            </p>
+            <p class="mt-1">
+              <strong class="text-white">Library Management System:</strong>
+              MERN stack with JWT role-based access control (Admin/Student),
+              real-time inventory queries, and REST APIs.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="font-display text-sm font-bold uppercase tracking-wider text-accent mb-1.5"
+            >
+              Achievements &amp; Certifications
+            </h4>
+            <p>
+              CUET-PG 2026 (Score: 188) · Runner-Up IET Lucknow DSA Competition
+              · Data Analyst (LinkedIn Learning) · Python (Simplilearn) ·
+              WeMakeDevs Hackathons.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="font-display text-sm font-bold uppercase tracking-wider text-accent mb-1.5"
+            >
+              Achievements &amp; Certifications
+            </h4>
+            <p>
+              LeetCode 1567 Rating (600+ solved across LeetCode &amp; CodeChef)
+              · Runner-Up IET Lucknow DSA Competition · Data Analyst (LinkedIn
+              Learning) · Python (Simplilearn) · WeMakeDevs Hackathons.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="mt-7 pt-5 border-t border-subtle flex flex-wrap items-center justify-between gap-3"
+        >
+          <a
+            href="https://drive.google.com/file/d/1NC3JaSkhDURvzAWlgpFsvmBejvIRUAsy/view?usp=drivesdk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-accent text-black font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition"
+          >
+            Open / Download PDF (Google Drive) ↗
+          </a>
+          <button
+            onclick="closeResumeModal()"
+            class="bg-white/5 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-white text-neutral-900 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none translate-y-4"
+    >
+      Copied to clipboard!
+    </div>
+
+    <!-- =========================================================
+       FLOATING SCROLL-FOLLOWING COMPANION DOLL ("Mini Payal")
+       Travels across the entire page with dynamic poses & quotes
+       ========================================================= -->
+    <div
+      id="floating-companion"
+      class="screen-hidden fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2 select-none"
+    >
+      <!-- Speech Bubble -->
+      <div
+        id="companion-bubble"
+        class="bg-[#14141a]/95 backdrop-blur-md border border-accent/50 text-white text-[11px] sm:text-xs font-medium px-3.5 py-2 rounded-2xl rounded-br-sm shadow-2xl max-w-[210px] sm:max-w-[240px] leading-snug"
+      >
+        <span id="companion-bubble-text"
+          >Hi! Hover on P-A-Y-A-L or scroll down with me 👋</span
+        >
+      </div>
+
+      <!-- Doll + Circular Scroll Progress Ring -->
+      <button
+        id="companion-doll-btn"
+        type="button"
+        title="Click me for a fun dev tip!"
+        aria-label="Interactive Mini Payal avatar"
+        class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center rounded-full bg-[#14141a]/80 backdrop-blur border border-subtle shadow-2xl hover:scale-105 transition cursor-pointer"
+      >
+        <!-- Circular Scroll Progress SVG Ring -->
+        <svg
+          viewBox="0 0 100 100"
+          class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            fill="none"
+            stroke="rgba(255,255,255,0.08)"
+            stroke-width="3"
+          />
+          <circle
+            id="companion-progress-ring"
+            cx="50"
+            cy="50"
+            r="46"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-dasharray="289.03"
+            stroke-dashoffset="289.03"
+          />
+        </svg>
+
+        <!-- Dynamic Avatar Pose -->
+        <div
+          id="companion-doll-inner"
+          class="w-16 h-18 sm:w-20 sm:h-22 flex items-center justify-center float-bob"
+        >
+          <svg class="w-14 h-16 sm:w-16 sm:h-18 drop-shadow-xl">
+            <use id="companion-avatar-use" href="#avatar-stand"></use>
+          </svg>
+        </div>
+      </button>
+    </div>
+
+    <!-- =========================================================
+       JAVASCRIPT: Interactivity, Animations & State
+       ========================================================= -->
+    <script>
+      // ---------- Theme Switcher ----------
+      function setTheme(themeName) {
+        if (themeName === "coral") {
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          document.documentElement.setAttribute("data-theme", themeName);
+        }
+      }
+
+      // ---------- Screen 1: Stepped Role Selector & Avatar Jump ----------
+      const stepCards = document.querySelectorAll(".step-card");
+      const introAvatar = document.getElementById("intro-avatar");
+      const screenIntro = document.getElementById("screen-intro");
+      const screenLoader = document.getElementById("screen-loader");
+      const screenMain = document.getElementById("screen-main");
+
+      const roleMeta = {
+        recruiter: {
+          label: "Recruiter View",
+          banner:
+            "Welcome! Highlighting Payal’s experience (DSW Committee, Jindal Steel), Multi-Hostel ERP Beta, DSA achievements, and Resume PDF.",
+          ctaText: "Open Resume Preview →",
+          ctaHref: "#journey",
+        },
+        client: {
+          label: "Client View",
+          banner:
+            "Welcome! Ready to turn your idea into a clean, responsive MERN web app or data analytics dashboard.",
+          ctaText: "Start a quick brief →",
+          ctaHref: "#contact",
+        },
+        student: {
+          label: "Student View",
+          banner:
+            "Hey fellow learner! Check out my IET Lucknow MCA journey, Hostel ERP portal, DSW leadership, and DSA prep.",
+          ctaText: "Read my journey →",
+          ctaHref: "#journey",
+        },
+        developer: {
+          label: "Developer View",
+          banner:
+            "Hey dev! Jump straight into IET Lucknow Multi-Hostel ERP (v1.0 Beta), Study Buddy, Telecom Churn Analytics, and Library Management System.",
+          ctaText: "Inspect projects →",
+          ctaHref: "#projects",
+        },
+        all: {
+          label: "Full Portfolio",
+          banner:
+            "Showing the complete interactive portfolio of Payal Gupta — MCA ’28 at IET Lucknow.",
+          ctaText: "Jump to projects →",
+          ctaHref: "#projects",
+        },
+      };
+
+      stepCards.forEach((card) => {
+        // Hover moves mini avatar smoothly to that card
+        card.addEventListener("mouseenter", () => {
+          if (!introAvatar) return;
+          const topPos = card.offsetTop - 44;
+          const leftVal = card.getAttribute("data-avatar-left") || "60%";
+          introAvatar.style.top = `${topPos}px`;
+          introAvatar.style.left = leftVal;
+        });
+
+        // Click starts circular loader
+        card.addEventListener("click", () => {
+          const role = card.getAttribute("data-role") || "all";
+          startLoader(role);
+        });
+      });
+
+      // ---------- Screen 2: Animated Circular SVG Loader ----------
+      let loaderInterval = null;
+      const loaderRing = document.getElementById("loader-ring");
+      const loaderPercent = document.getElementById("loader-percent");
+      const loaderRoleLabel = document.getElementById("loader-role-label");
+      const CIRCUMFERENCE = 490.09; // 2 * Math.PI * 78
+
+      function startLoader(role) {
+        const meta = roleMeta[role] || roleMeta.all;
+        loaderRoleLabel.textContent = meta.label;
+        document.getElementById("role-banner-text").textContent = meta.banner;
+        const cta = document.getElementById("role-banner-cta");
+        cta.textContent = meta.ctaText;
+        cta.setAttribute("href", meta.ctaHref);
+
+        // Show loader screen
+        screenIntro.classList.add("screen-hidden");
+        screenLoader.classList.remove("screen-hidden");
+
+        let progress = 0;
+        loaderPercent.textContent = "0";
+        loaderRing.style.strokeDashoffset = CIRCUMFERENCE;
+
+        clearInterval(loaderInterval);
+        // 0% to 100% in ~2.5 seconds (25ms * 100 steps)
+        loaderInterval = setInterval(() => {
+          progress += 2;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(loaderInterval);
+            setTimeout(showMainPortfolio, 320);
+          }
+          loaderPercent.textContent = String(progress);
+          const offset = CIRCUMFERENCE - (progress / 100) * CIRCUMFERENCE;
+          loaderRing.style.strokeDashoffset = offset;
+        }, 50);
+      }
+
+      function showMainPortfolio() {
+        clearInterval(loaderInterval);
+        screenLoader.classList.add("screen-hidden");
+        screenMain.classList.remove("screen-hidden");
+        const companion = document.getElementById("floating-companion");
+        if (companion) companion.classList.remove("screen-hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        triggerScrollReveals();
+        updateScrollIndicators();
+      }
+
+      document
+        .getElementById("btn-skip-loader")
+        .addEventListener("click", showMainPortfolio);
+
+      function replayIntro() {
+        clearInterval(loaderInterval);
+        const companion = document.getElementById("floating-companion");
+        if (companion) companion.classList.add("screen-hidden");
+        screenMain.classList.add("screen-hidden");
+        screenLoader.classList.add("screen-hidden");
+        screenIntro.classList.remove("screen-hidden");
+      }
+
+      // ---------- Hero Interactive P-A-Y-A-L Letters ----------
+      const heroLetters = document.querySelectorAll(".hero-letter");
+      const heroAvatarWrapper = document.getElementById("hero-avatar-wrapper");
+      const heroBubbleText = document.getElementById("hero-bubble-text");
+
+      function activateHeroLetter(letterEl) {
+        heroLetters.forEach((l) => l.classList.remove("active"));
+        letterEl.classList.add("active");
+        const idx = parseInt(letterEl.getAttribute("data-index"), 10);
+        const centerPercent = idx * 20 + 10; // 5 equal columns
+        heroAvatarWrapper.style.left = `${centerPercent}%`;
+        heroBubbleText.textContent = letterEl.getAttribute("data-msg");
+      }
+
+      heroLetters.forEach((letterEl) => {
+        letterEl.addEventListener("mouseenter", () =>
+          activateHeroLetter(letterEl),
+        );
+        letterEl.addEventListener("click", () => activateHeroLetter(letterEl));
+      });
+
+      // ---------- Accordion Projects ----------
+      document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".accordion-item");
+          const isOpen = item.classList.contains("open");
+          // Close others for crisp accordion feel
+          document
+            .querySelectorAll(".accordion-item")
+            .forEach((el) => el.classList.remove("open"));
+          if (!isOpen) {
+            item.classList.add("open");
+          }
+        });
+      });
+
+      // ---------- 3-Tab Contact Message Builder ----------
+      const contactData = {
+        recruiter: {
+          chips: [
+            "Full-stack internship",
+            "Data analyst role",
+            "SDE / MERN role",
+            "Resume request",
+          ],
+          defaultDraft:
+            "We came across your portfolio and were impressed by your Study Buddy & Telecom Churn Analytics projects. Are you open to a quick chat about an internship or developer role?",
+        },
+        client: {
+          chips: [
+            "MERN web app",
+            "Data analytics dashboard",
+            "Custom portal",
+            "Frontend redesign",
+          ],
+          defaultDraft:
+            "I need a responsive web application or analytics solution built with React, Node.js, or Python/SQL. Let me know your availability so we can discuss the scope.",
+        },
+        student: {
+          chips: [
+            "IET Lucknow MCA",
+            "DSA prep (600+)",
+            "DSW Committee",
+            "Project collaboration",
+          ],
+          defaultDraft:
+            "Hi! I’m also a student exploring full-stack development, data analytics, and DSA. Would love to connect and collaborate on a project!",
+        },
+      };
+
+      const contactTabs = document.querySelectorAll(".contact-tab");
+      const contactChips = document.getElementById("contact-chips");
+      const contactDraft = document.getElementById("contact-draft");
+      const mailtoDraftBtn = document.getElementById("mailto-draft-btn");
+
+      function updateMailtoHref() {
+        const subject = encodeURIComponent(
+          "Hello Payal — Reaching out via your portfolio",
+        );
+        const body = encodeURIComponent("Hi Payal,\n\n" + contactDraft.value);
+        mailtoDraftBtn.setAttribute(
+          "href",
+          `mailto:payalstudy.786@gmail.com?subject=${subject}&body=${body}`,
+        );
+      }
+
+      function renderContactTab(tabKey) {
+        const data = contactData[tabKey] || contactData.recruiter;
+        contactTabs.forEach((btn) => {
+          if (btn.getAttribute("data-tab") === tabKey) {
+            btn.classList.add("bg-accent", "text-black");
+            btn.classList.remove("text-neutral-300");
+          } else {
+            btn.classList.remove("bg-accent", "text-black");
+            btn.classList.add("text-neutral-300");
+          }
+        });
+
+        contactChips.innerHTML = "";
+        data.chips.forEach((chipText) => {
+          const chip = document.createElement("button");
+          chip.className =
+            "text-xs font-medium px-3 py-1.5 rounded-full bg-white/5 border border-subtle text-neutral-200 hover:border-accent hover:text-accent transition";
+          chip.textContent = chipText;
+          chip.addEventListener("click", () => {
+            contactDraft.value = `I'm reaching out regarding: ${chipText}. ${data.defaultDraft}`;
+            updateMailtoHref();
+          });
+          contactChips.appendChild(chip);
+        });
+
+        contactDraft.value = data.defaultDraft;
+        updateMailtoHref();
+      }
+
+      contactDraft.addEventListener("input", updateMailtoHref);
+
+      contactTabs.forEach((btn) => {
+        btn.addEventListener("click", () =>
+          renderContactTab(btn.getAttribute("data-tab")),
+        );
+      });
+      renderContactTab("recruiter");
+
+      // ---------- Resume Preview Modal ----------
+      const resumeModal = document.getElementById("resume-modal");
+      function openResumeModal() {
+        resumeModal.classList.remove("screen-hidden");
+      }
+      function closeResumeModal() {
+        resumeModal.classList.add("screen-hidden");
+      }
+      resumeModal.addEventListener("click", (e) => {
+        if (e.target === resumeModal) closeResumeModal();
+      });
+
+      // ---------- Clipboard & Toast ----------
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "translate-y-4");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-4");
+        }, 2200);
+      }
+
+      function copyTextFallback(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (err) {
+          showToast("Unable to copy");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyEmail() {
+        copyTextFallback(
+          "payalstudy.786@gmail.com",
+          "Email copied to clipboard!",
+        );
+      }
+
+      function copyMessageDraft() {
+        copyTextFallback(
+          "Hi Payal,\n\n" + contactDraft.value,
+          "Message draft copied!",
+        );
+      }
+
+      // ---------- Live IST Clock (Lucknow, India) ----------
+      function updateLucknowClock() {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+        document.getElementById("lucknow-time").textContent =
+          formatter.format(now);
+      }
+      updateLucknowClock();
+      setInterval(updateLucknowClock, 30000);
+
+      // ---------- Scroll Reveal Observer ----------
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      function triggerScrollReveals() {
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => revealObserver.observe(el));
+      }
+      triggerScrollReveals();
+
+      // ---------- Floating Companion Doll (Scroll-Following + Dynamic Poses) ----------
+      const companionAvatarUse = document.getElementById(
+        "companion-avatar-use",
+      );
+      const companionBubble = document.getElementById("companion-bubble");
+      const companionBubbleText = document.getElementById(
+        "companion-bubble-text",
+      );
+      const companionDollBtn = document.getElementById("companion-doll-btn");
+      const companionDollInner = document.getElementById(
+        "companion-doll-inner",
+      );
+      const companionProgressRing = document.getElementById(
+        "companion-progress-ring",
+      );
+      const topScrollProgress = document.getElementById("top-scroll-progress");
+      const DOLL_RING_CIRCUMFERENCE = 289.03; // 2 * Math.PI * 46
+
+      const sectionDollStates = {
+        top: {
+          pose: "#avatar-stand",
+          msg: "Hi! Hover on P-A-Y-A-L or scroll down with me 👋",
+        },
+        journey: {
+          pose: "#avatar-timeline",
+          msg: "MCA '28 @ IET Lucknow & BCA Gwalior 📚",
+        },
+        projects: {
+          pose: "#avatar-projects",
+          msg: "Check out my Multi-Hostel ERP (Live Beta)! 💻",
+        },
+        achievements: {
+          pose: "#avatar-achievements",
+          msg: "CUET-PG 188 & DSA Runner-Up 🏆",
+        },
+        stack: {
+          pose: "#avatar-skills",
+          msg: "Inspecting MERN, Python, SQL & AI/ML 🔍",
+        },
+        contact: {
+          pose: "#avatar-contact",
+          msg: "Let's build something awesome! ✉️",
+        },
+      };
+
+      const funDevQuotes = [
+        "Clean code > clever code always! ✨",
+        "Multi-Hostel ERP v1.0 Beta is live on Vercel 🚀",
+        "Coffee, Tailwind, and console.log() ☕",
+        "Tip: Try switching the 6 color themes up top 🎨",
+        "Building end-to-end with MERN & Python 💻",
+        "Always shipping, always learning @ IET Lucknow! 💜",
+      ];
+      let quoteIndex = 0;
+
+      function setCompanionState(poseHref, message) {
+        if (!companionAvatarUse || !companionBubbleText) return;
+        companionAvatarUse.setAttribute("href", poseHref);
+        companionBubbleText.textContent = message;
+        companionBubble.classList.add("bubble-pop");
+        setTimeout(() => companionBubble.classList.remove("bubble-pop"), 280);
+      }
+
+      // Observe sections to dynamically switch doll pose & bubble
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              const state = sectionDollStates[id];
+              if (state) setCompanionState(state.pose, state.msg);
+            }
+          });
+        },
+        { threshold: 0.35 },
+      );
+
+      [
+        "top",
+        "journey",
+        "projects",
+        "achievements",
+        "stack",
+        "contact",
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
+
+      // Click doll for jump + spin + random fun quote
+      if (companionDollBtn) {
+        companionDollBtn.addEventListener("click", () => {
+          companionDollInner.classList.remove("doll-jump-spin");
+          void companionDollInner.offsetWidth; // trigger reflow
+          companionDollInner.classList.add("doll-jump-spin");
+          companionBubbleText.textContent =
+            funDevQuotes[quoteIndex % funDevQuotes.length];
+          quoteIndex++;
+          companionBubble.classList.add("bubble-pop");
+          setTimeout(() => companionBubble.classList.remove("bubble-pop"), 280);
+        });
+      }
+
+      // Scroll progress bar (top) & circular ring (around doll)
+      function updateScrollIndicators() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const percent =
+          docHeight > 0
+            ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))
+            : 0;
+        if (topScrollProgress) topScrollProgress.style.width = `${percent}%`;
+        if (companionProgressRing) {
+          const offset =
+            DOLL_RING_CIRCUMFERENCE - (percent / 100) * DOLL_RING_CIRCUMFERENCE;
+          companionProgressRing.style.strokeDashoffset = offset;
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollIndicators, {
+        passive: true,
+      });
+      updateScrollIndicators();
+    </script>
+  </body>
+</html>
